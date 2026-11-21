@@ -1,39 +1,39 @@
+<!-- file: site/alumnos/soto-emely/about-soto-emely.html -->
+<!--
+  PLANTILLA DE PERFIL — HTML
+  ──────────────────────────────────────────────────────────────
+  ESTA ES LA PLANTILLA. No la edites: copia la carpeta completa
+  site/alumnos/apellidos-nombre/ y renómbrala con tus datos.
+
+  Qué editar en tu copia:
+    • Este comentario de la primera línea (la ruta debe ser la tuya).
+    • El <title> y el <link> a tu hoja de estilos.
+    • Nombre, tagline y todos los marcadores con la forma {{TEXTO}}.
+    • Las cuatro rutas de la fotografía (src y srcset).
+  Qué NO cambiar:
+    • Estructura (header / aside / main / footer).
+    • Rutas a los logos institucionales (../../assets/img/).
+
+  Nombres de archivo de tu copia, si te llamas Juan Pérez:
+    about-perez-juan.html
+    assets/css/about-perez-juan.css
+    assets/img/foto-perez-juan-{160,320,480,640}.webp
+-->
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <meta charset="utf-8">
-    <!-- file: docs/index.html -->
-    <!--
-      PÁGINA PERSONAL — portada del portafolio
-      ──────────────────────────────────────────────────────────────
-      Si ya hiciste tu perfil en el Laboratorio 1, trae aquí su
-      contenido. Las rutas de esta página ya están ajustadas al
-      portafolio; no copies las del laboratorio, que usaban ../../
-
-      Qué editar:
-        • El <title>, el <link> a tu hoja de estilos y la descripción.
-        • Nombre, tagline y todos los marcadores con la forma {{TEXTO}}.
-        • Las cuatro rutas de la fotografía (src y srcset).
-      Qué NO cambiar:
-        • Estructura (header / aside / main / footer).
-        • El enlace "Mis entregas" (./modulos/index.html).
-        • Rutas a los logos institucionales (./assets/img/).
-
-      Nombres de archivo, si te llamas Juan Pérez:
-        assets/css/about-perez-juan.css
-        assets/img/foto-perez-juan-{160,320,480,640}.webp
-      Borra este comentario cuando termines.
-    -->
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Nombre Apellidos — Perfil</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Emely Soto — Perfil</title>
 
     <!-- CSS específico de esta página -->
-    <link rel="stylesheet" href="./assets/css/about-apellidos-nombre.css">
+    <link rel="stylesheet" href="./assets/css/about-soto-emely.css" />
 
     <!-- Descripción breve (práctica de metadatos/SEO) -->
     <meta
       name="description"
-      content="Perfil de estudiante — Licenciatura en Desarrollo y Gestión de Software (UTP FISC Veraguas)">
+      content="Perfil de estudiante — Licenciatura en Desarrollo y Gestión de Software (UTP FISC Veraguas)"
+    />
   </head>
   <body>
     <!-- Contenedor principal (layout en Grid definido en el CSS) -->
@@ -43,28 +43,30 @@
           <!-- Navegación mínima (breadcrumb). Puedes añadir más tabs si el profe lo pide -->
           <div class="top-actions">
             <nav class="tabs-left" aria-label="Navegación">
-              <a href="./modulos/index.html" class="tab-link is-active">
+              <a href="../../index.html" class="tab-link is-active">
                 <span class="ico" aria-hidden="true">&#8962;</span>
-                <span class="label">Mis entregas</span>
+                <span class="label">Inicio</span>
               </a>
             </nav>
           </div>
 
           <!-- EDITA: nombre y tagline -->
-          <h1 class="nombre">Nombre Apellidos</h1>
-          <p class="tagline">Estudiante de Desarrollo de Software · {{GRUPO}}-{{NN}}</p>
+          <h1 class="nombre">Emely Soto</h1>
+          <p class="tagline">Estudiante de Desarrollo y Gestión de Software</p>
         </div>
 
         <!-- Logos institucionales (no cambiar rutas) -->
         <div class="logos">
           <img
             class="logo"
-            src="./assets/img/logo-utp.svg"
-            alt="Logo UTP">
+            src="../../assets/img/logo-utp.svg"
+            alt="Logo UTP"
+          />
           <img
             class="logo"
-            src="./assets/img/logo-fisc.svg"
-            alt="Logo FISC">
+            src="../../assets/img/logo-fisc.svg"
+            alt="Logo FISC"
+          />
         </div>
       </header>
 
@@ -72,19 +74,20 @@
       <aside class="sidebar">
         <figure class="perfil">
           <img
-            src="./assets/img/foto-apellidos-nombre-480.webp"
+            src="./assets/img/foto-soto-emely-480.webp"
             srcset="
-              ./assets/img/foto-apellidos-nombre-160.webp 160w,
-              ./assets/img/foto-apellidos-nombre-320.webp 320w,
-              ./assets/img/foto-apellidos-nombre-480.webp 480w,
-              ./assets/img/foto-apellidos-nombre-640.webp 640w
+             ./assets/img/foto-soto-emely-160.webp 160w,
+             ./assets/img/foto-soto-emely-320.webp 320w,
+             ./assets/img/foto-soto-emely-480.webp 480w,
+             ./assets/img/foto-soto-emely-640.webp 640w
             "
             sizes="(max-width: 700px) 128px, 160px"
-            alt="Nombre Apellidos, estudiante de LDGS UTP FISC Veraguas"
+            alt="Emely Soto, estudiante de LDGS UTP FISC Veraguas"
             width="160"
             height="160"
             loading="lazy"
-            decoding="async">
+            decoding="async"
+          />
           <figcaption>
             Licenciatura en Desarrollo y Gestión de Software
           </figcaption>
@@ -94,16 +97,13 @@
           <h2>Contacto</h2>
           <ul class="lista-contacto">
             <li>
-              <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+              <a href="mailto:emely.soto@utp.ac.pa">emely.soto@utp.ac.pa</a>
             </li>
             <li>
-              <a target="_blank" rel="noopener noreferrer" href="{{LINKEDIN}}">LinkedIn</a>
+              <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/emely-soto-83b081324">LinkedIn</a>
             </li>
             <li>
-              <a target="_blank" rel="noopener noreferrer" href="{{GITHUB}}">GitHub</a>
-            </li>
-            <li>
-              <a href="./modulos/index.html">Mis entregas del curso</a>
+              <a target="_blank" rel="noopener" href="https://github.com/emely-soto">GitHub</a>
             </li>
           </ul>
         </section>
@@ -115,36 +115,30 @@
           <h3>Lenguajes</h3>
           <div class="chips">
             <span class="chip">Java</span>
-            <span class="chip">JavaScript</span>
+            <span class="chip">C++</span>
             <span class="chip">Python</span>
             <span class="chip">SQL</span>
           </div>
 
-          <h3>Frameworks & Librerías</h3>
-          <div class="chips">
-            <span class="chip">Spring Boot</span>
-            <span class="chip">React</span>
-            <span class="chip">Node.js</span>
-          </div>
-
           <h3>Bases de datos</h3>
-          <div class="chips">
-            <span class="chip">MySQL</span>
-            <span class="chip">PostgreSQL</span>
-          </div>
+            <div class="chips">
+              <span class="chip">MySQL</span>
+              <span class="chip">SQL Server</span>
+            </div>
 
           <h3>Herramientas</h3>
-          <div class="chips">
-            <span class="chip">Git</span>
-            <span class="chip">Docker</span>
-            <span class="chip">Postman</span>
-            <span class="chip">Figma</span>
-          </div>
+            <div class="chips">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">Visual Studio Code</span>
+              <span class="chip">Visual Studio</span>
+              <span class="chip">NetBeans</span>
+              <span class="chip">Figma</span>
+            </div>
 
           <h3>Metodologías</h3>
           <div class="chips">
             <span class="chip">Scrum</span>
-            <span class="chip">Kanban</span>
           </div>
         </section>
       </aside>
@@ -153,7 +147,15 @@
       <main class="contenido">
         <section class="resumen card">
           <h2>Acerca de mí</h2>
-          <p>{{RESUMEN_BREVE_ELEVATOR_PITCH}}</p>
+          <p>
+          Soy estudiante de la Licenciatura en Desarrollo y Gestión de Software
+          en la Universidad Tecnológica de Panamá. Tengo conocimientos en
+          programación con Java, C++ y Python, así como en bases de datos
+          MySQL y SQL Server. Me interesa continuar desarrollando mis
+          habilidades en el área tecnológica, participar en proyectos de
+          software y adquirir experiencia que contribuya a mi crecimiento
+          profesional.
+        </p>
         </section>
 
         <!-- Duplica <article.proyecto> por cada proyecto -->
@@ -161,28 +163,40 @@
           <h2>Proyectos destacados</h2>
           <div class="proyectos-flex">
             <article class="proyecto">
-              <header class="proyecto-head">
-                <h3>{{NOMBRE_PROYECTO}}</h3>
-                <div class="proyecto-links">
-                  <a target="_blank" rel="noopener noreferrer" href="{{URL_GITHUB}}">Código</a>
-                  <a target="_blank" rel="noopener noreferrer" href="{{URL_DEMO}}">Demo</a>
-                </div>
-              </header>
-              <p>{{DESCRIPCION_PROYECTO}}</p>
-              <p class="rol"><strong>Rol:</strong> {{ROL}}</p>
-              <p class="tech"><strong>Tecnologías:</strong> {{TECNOLOGIAS}}</p>
-            </article>
+            <header class="proyecto-head">
+              <h3>Suhweets Bakery</h3>
+            </header>
+
+            <p>
+              Desarrollo de una página web para una pastelería que permite
+              consultar productos y realizar pedidos en línea de cupcakes,
+              pasteles, cheesecakes y otros postres.
+            </p>
+
+            <p class="rol">
+              <strong>Rol:</strong> Desarrollo de la página web
+            </p>
+
+            <p class="tech">
+              <strong>Tecnologías:</strong> HTML y Python
+            </p>
+          </article>
           </div>
         </section>
 
         <section class="experiencia card">
-          <h2>Experiencia</h2>
+          <h2>Experiencia académica</h2>
           <ul class="timeline">
             <li>
               <div class="item">
-                <h3>{{CARGO}} — {{ORGANIZACION}}</h3>
-                <span class="meta">{{FECHA}}</span>
-                <p>{{RESPONSABILIDADES_LOGROS}}</p>
+                <h3>Desarrollo de proyectos universitarios</h3>
+                <span class="meta">Universidad Tecnológica de Panamá</span>
+                <p>
+                  Participación en actividades y proyectos académicos
+                  relacionados con la programación, el desarrollo web
+                  y las bases de datos, aplicando los conocimientos
+                  adquiridos durante la carrera.
+                </p>
               </div>
             </li>
           </ul>
@@ -193,23 +207,28 @@
           <ul class="listado-simple">
             <li>
               <strong>Licenciatura en Desarrollo y Gestión de Software</strong>
-              — UTP, Centro Regional de Veraguas ({{ANIO_INICIO}}–{{ANIO_FIN}})
+              — UTP, Centro Regional de Veraguas (2025 – 2028 (previsto))
             </li>
           </ul>
         </section>
 
         <section class="certificaciones card">
-          <h2>Certificaciones y Cursos</h2>
+          <h2>Cursos y participación en eventos</h2>
           <ul class="listado-simple">
-            <li>{{CERTIFICACION_1}}</li>
-            <li>{{CURSO_1}}</li>
+            <li>Curso de inglés — LADO International Institute, Virginia, Estados Unidos (2024).</li>
+            <li>Participación en la Hackatón de Copa Airlines (2026).</li>
           </ul>
         </section>
 
         <section class="extra card">
-          <h2>Logros · Artículos · Intereses</h2>
+          <h2>Intereses profesionales</h2>
           <ul class="listado-simple">
-            <li>{{LOGRO_O_ARTICULO}}</li>
+            <li>
+              Me interesa el desarrollo de aplicaciones web, la programación,
+              el diseño de interfaces y el aprendizaje de nuevas tecnologías.
+              Busco seguir fortaleciendo mis conocimientos mediante proyectos
+              académicos y actividades tecnológicas.
+            </li>
           </ul>
         </section>
       </main>
@@ -221,5 +240,8 @@
         </small>
       </footer>
     </div>
+    <p>
+    <a href="./modulos/">Ver mis prácticas y laboratorios</a>
+</p>
   </body>
 </html>
