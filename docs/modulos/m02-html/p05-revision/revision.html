@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+    <meta name="description"
+          content="Informe de revisión de seguridad y calidad del sitio de la Clínica Veterinaria ConSentidos.">
+    <meta name="author" content="Emely Soto">
+
+    <title>Informe de revisión | Clínica Veterinaria ConSentidos</title>
+
+    <link rel="icon" href="assets/img/logo-consentidos.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/consentidos.css">
+</head>
+
+<body>
+
+<a href="#contenido">Saltar al contenido</a>
+
+<header id="inicio">
+    <img src="assets/img/logo-consentidos.svg" alt="" width="64" height="64">
+
+    <hgroup>
+        <h1>Informe de revisión</h1>
+        <p>Seguridad y calidad del sitio</p>
+    </hgroup>
+
+    <p>
+        Emely Soto<br>
+        4GS121-13
+    </p>
+</header>
+
+<nav aria-label="Navegación del sitio">
+    <h2>El sitio</h2>
+
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="componentes.html">Guía de componentes</a></li>
+        <li><a href="tarifas.html">Tarifas</a></li>
+        <li><a href="cita.html">Solicitar cita</a></li>
+        <li><a href="revision.html">Informe de revisión</a></li>
+        <li><a href="paginas/test.html">Página de prueba</a></li>
+    </ul>
+</nav>
+
+<main id="contenido">
+
+    <p>
+        Revisión del sitio completo, realizada el
+        <time datetime="2026-11-21">21 de noviembre de 2026</time>.
+        Se revisaron aspectos de seguridad, validación HTML,
+        navegación con teclado y calidad mediante Lighthouse.
+    </p>
+
+    <section id="csp">
+        <h2>Política de seguridad de contenidos</h2>
+
+        <p>
+            Para mejorar la seguridad del sitio, agregué una política
+            CSP en las siete páginas. Utilicé directivas que permiten
+            cargar los recursos del mismo sitio y restringen otros
+            contenidos que no son necesarios para su funcionamiento.
+            Después comprobé que las páginas conservaran su diseño.
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-csp">
+            <table>
+                <caption id="cap-csp">
+                    Directivas de la política y por qué están
+                </caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Directiva</th>
+                        <th scope="col">Valor</th>
+                        <th scope="col">Por qué</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th scope="row"><code>default-src</code></th>
+                        <td><code>'self'</code></td>
+                        <td>
+                            Permite por defecto recursos del mismo sitio.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><code>script-src</code></th>
+                        <td><code>'self'</code></td>
+                        <td>
+                            Permite ejecutar archivos JavaScript del sitio.
+                        </td>
+                    </tr>
+
+                   <tr>
+                      <th scope="row"><code>style-src</code></th>
+                      <td><code>'self' https://fonts.googleapis.com</code></td>
+                      <td>Permite las hojas de estilo propias y las de Google Fonts.</td>
+                  </tr>
+
+                  <tr>
+                      <th scope="row"><code>font-src</code></th>
+                      <td><code>'self' https://fonts.gstatic.com</code></td>
+                      <td>Permite cargar las fuentes de Google Fonts.</td>
+                  </tr>
+
+                    <tr>
+                        <th scope="row"><code>img-src</code></th>
+                        <td><code>'self' data:</code></td>
+                        <td>
+                            Permite imágenes del sitio y direcciones de datos.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><code>object-src</code></th>
+                        <td><code>'none'</code></td>
+                        <td>
+                            Bloquea objetos incrustados que no se necesitan.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><code>base-uri</code></th>
+                        <td><code>'self'</code></td>
+                        <td>
+                            Restringe las direcciones base al propio sitio.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><code>form-action</code></th>
+                        <td><code>'self'</code></td>
+                        <td>
+                            Restringe el destino de envío de los formularios
+                            al mismo origen.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            La directiva <code>frame-ancestors</code> no se agregó porque
+            no funciona mediante una etiqueta <code>meta</code>.
+            Para utilizarla correctamente, tendría que configurarse
+            como una cabecera HTTP desde el servidor.
+        </p>
+    </section>
+
+    <section id="verificacion">
+        <h2>Lista de verificación</h2>
+
+        <div tabindex="0" role="region"
+             aria-labelledby="cap-verificacion">
+
+            <table>
+                <caption id="cap-verificacion">
+                    Comprobaciones en las siete páginas
+                </caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Comprobación</th>
+                        <th scope="col">Resultado</th>
+                        <th scope="col">Observación</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th scope="row">
+                            Validan sin errores en validator.w3.org
+                        </th>
+                        <td>Pendiente</td>
+                        <td>
+                            Se observaron dos advertencias de CSP al
+                            validar el código pegado. Falta comprobar
+                            las siete páginas mediante sus URL publicadas.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            Un solo <code>h1</code> y jerarquía sin saltos
+                        </th>
+                        <td>Pendiente</td>
+                        <td>
+                            Falta confirmar la jerarquía de encabezados
+                            en todas las páginas.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            <code>alt</code> en las imágenes y
+                            <code>title</code> en los <code>iframe</code>
+                        </th>
+                        <td>Pendiente</td>
+                        <td>
+                            Falta completar la revisión de imágenes
+                            y elementos incrustados.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            Cada control con <code>label</code> y
+                            <code>name</code>
+                        </th>
+                        <td>Revisado</td>
+                        <td>
+                            El formulario de citas utiliza etiquetas
+                            asociadas a sus controles y atributos
+                            para identificar los datos.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            Tablas con <code>caption</code> y
+                            <code>scope</code>
+                        </th>
+                        <td>Revisado</td>
+                        <td>
+                            Las tablas de tarifas utilizan títulos
+                            y encabezados para organizar la información.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            Enlaces a otra pestaña con
+                            <code>rel="noopener noreferrer"</code>
+                        </th>
+                        <td>Pendiente</td>
+                        <td>
+                            Falta comprobar los enlaces que utilizan
+                            <code>target="_blank"</code>.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            Recorrido completo con el teclado
+                            y foco visible
+                        </th>
+                        <td>Correcto</td>
+                        <td>
+                            Pude avanzar y retroceder entre los controles
+                            utilizando Tab y Shift + Tab.
+                            El elemento seleccionado tenía foco visible.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            Nombres en minúsculas y rutas que
+                            funcionan publicadas
+                        </th>
+                        <td>Pendiente</td>
+                        <td>
+                            Las rutas funcionan en Live Server.
+                            Falta comprobar la publicación de esta práctica.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            Consola sin errores de la política
+                        </th>
+                        <td>Pendiente</td>
+                        <td>
+                            El diseño y los controles funcionaron.
+                            Falta revisar los mensajes de la consola.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">
+                            Accesibilidad en Lighthouse
+                        </th>
+                        <td>100/100</td>
+                        <td>
+                            En cita.html se obtuvo 100 en accesibilidad,
+                            92 en buenas prácticas y 100 en SEO.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="validacion-cliente">
+        <h2>La validación del navegador no protege</h2>
+
+        <p>
+            Durante la prueba abrí las herramientas de desarrollo
+            del navegador y eliminé el atributo <code>required</code>
+            del campo de correo electrónico. Después completé
+            los demás campos y pude intentar enviar el formulario
+            sin escribir un correo. El servidor mostró el error 405,
+            porque Live Server no procesa ese tipo de solicitud.
+        </p>
+
+        <p>
+            También modifiqué el valor de un campo oculto
+            (<code>hidden</code>) sin cambiar el archivo original.
+            Con estas pruebas comprendí que las validaciones HTML
+            ayudan a evitar errores, pero pueden modificarse
+            desde el navegador. Por eso, un sistema real también
+            debe validar los datos en el servidor.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <address>
+        <strong>Clínica Veterinaria ConSentidos</strong><br>
+        Avenida Central, Santiago de Veraguas, Panamá<br>
+        <a href="tel:+5079980000">+507 998-0000</a> |
+        <a href="mailto:citas@consentidos.example">
+            citas@consentidos.example
+        </a>
+    </address>
+
+    <p>
+        Última actualización:
+        <time datetime="2026-11-21">21 de noviembre de 2026</time>.
+    </p>
+
+    <p><a href="#inicio">Volver arriba</a></p>
+
+    <p>
+        <small>
+            &copy; 2026 Clínica Veterinaria ConSentidos.
+            Proyecto académico del curso Desarrollo de Software V,
+            Universidad Tecnológica de Panamá,
+            Centro Regional de Veraguas.
+            Los datos de contacto son ficticios.
+        </small>
+    </p>
+</footer>
+
+</body>
+</html>
