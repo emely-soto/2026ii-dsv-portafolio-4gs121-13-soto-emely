@@ -1,0 +1,205 @@
+/* =====================================================
+   ConSentidos - Tema visual
+   Módulo III - Práctica 1
+   Emely Soto - 4GS121-13
+   ===================================================== */
+
+/* -----------------------------------------------------
+   0. Importaciones
+   ----------------------------------------------------- */
+
+@import url("../vendor/fontawesome/css/solid.min.css");
+
+
+/* -----------------------------------------------------
+   1. Fuente de los títulos: Bitter
+   ----------------------------------------------------- */
+
+@font-face {
+    font-family: "Bitter";
+    src: url("../fonts/Bitter-VF.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* -----------------------------------------------------
+   2. Paleta de colores
+   Modo claro
+   ----------------------------------------------------- */
+:root {
+    --marino: #0B6363;
+    --marino-claro: #DDF0EE;
+    --ambar: #F2A65A;
+    --fondo: #FAF7F2;
+    --superficie: #FFFFFF;
+    --borde: #D8D2C8;
+    --texto: #1F2A2E;
+    --texto-suave: #4F5B5F;
+    --codigo-fondo: #123B3B;
+    --cabecera-fondo: #123B3B;
+    --cabecera-texto: #F6F3EE;
+    --cabecera-suave: #CFE3E0;
+    --foco: #0B6363;
+
+    --visitado: #6B3F8F;
+    --fuente-titulos: "Bitter", Georgia, "Times New Roman", serif;
+    --transicion: 0.2s ease;
+}
+
+/* Modo oscuro */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --marino: #7FD1C7;
+        --marino-claro: #1C3A38;
+        --fondo: #0E1A1A;
+        --superficie: #15262A;
+        --borde: #2C4447;
+        --texto: #E8F1EF;
+        --texto-suave: #A8BDBA;
+        --codigo-fondo: #0A1414;
+        --cabecera-fondo: #0A1414;
+        --foco: #F2A65A;
+        --visitado: #C9A3E0;
+    }
+}
+
+
+/* -----------------------------------------------------
+   3. Tipografía
+   ----------------------------------------------------- */
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+}
+
+body > header h1 {
+    font-weight: 750;
+    letter-spacing: 0;
+}
+
+section > h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    border-bottom-color: var(--ambar);
+}
+
+body {
+    line-height: 1.65;
+}
+
+main p,
+main li {
+    max-width: 65ch;
+    text-wrap: pretty;
+}
+
+
+/* -----------------------------------------------------
+   4. Enlaces y estados
+   Orden LVHA
+   ----------------------------------------------------- */
+
+main a:link {
+    color: var(--marino);
+}
+
+main a:visited {
+    color: var(--visitado);
+}
+
+main a:hover {
+    text-decoration-thickness: 0.16em;
+    text-decoration-color: var(--ambar);
+}
+
+main a:active {
+    color: var(--texto);
+}
+
+/* Menú */
+
+body > nav a {
+    transition: background-color var(--transicion),
+                color var(--transicion);
+}
+
+body > nav a:hover {
+    background-color: var(--marino-claro);
+    color: var(--marino);
+}
+
+/* Botones del formulario */
+
+button,
+input[type="submit"] {
+    transition: filter var(--transicion),
+                transform var(--transicion);
+}
+
+/* Movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    body > nav a,
+    button,
+    input[type="submit"] {
+        transition: none;
+    }
+}
+
+
+/* -----------------------------------------------------
+   5. Iconos con Font Awesome
+   ----------------------------------------------------- */
+
+body > nav a::before,
+body > footer address a::before {
+    display: inline-block;
+    font: var(--fa-font-solid);
+    width: 1.25em;
+    margin-right: 0.5em;
+    text-align: center;
+    color: var(--marino);
+}
+
+body > footer address a::before {
+    color: var(--ambar);
+}
+
+/* Iconos del menú */
+
+body > nav a[href$="index.html"]::before {
+    content: "\f015" / "";
+}
+
+body > nav a[href$="servicios.html"]::before {
+    content: "\f0f1" / "";
+}
+
+body > nav a[href$="componentes.html"]::before {
+    content: "\f518" / "";
+}
+
+body > nav a[href$="tarifas.html"]::before {
+    content: "\f02c" / "";
+}
+
+body > nav a[href$="cita.html"]::before {
+    content: "\f274" / "";
+}
+
+body > nav a[href$="test.html"]::before {
+    content: "\f0c3" / "";
+}
+
+/* Iconos de contacto */
+
+body > footer address a[href^="tel:"]::before {
+    content: "\f095" / "";
+}
+
+body > footer address a[href^="mailto:"]::before {
+    content: "\f0e0" / "";
+}

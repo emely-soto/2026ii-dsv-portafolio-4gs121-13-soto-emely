@@ -1,0 +1,128 @@
+/* =====================================================================
+   presupuesto.css — Tabla de servicios, plan y formulario
+   Práctica 2 · Módulo IV. Va DESPUÉS de adaptable.css.
+   Usa las variables del tema (tema.css): funciona en claro y oscuro.
+   ===================================================================== */
+
+/* Texto solo para lectores de pantalla (encabezado de la columna de acciones) */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: flex-end;
+}
+
+.filtros p {
+  margin: 0;
+}
+
+.filtros label {
+  display: block;
+  font-weight: 600;
+}
+
+/* ---------- Tabla ---------- */
+.tabla-servicios {
+  width: 100%;
+  margin-block-start: 1rem;
+}
+
+.tabla-servicios td:first-child,
+.tabla-servicios button {
+  white-space: nowrap;
+}
+
+.tabla-servicios td:nth-child(4),
+.tabla-servicios td:nth-child(5) {
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* La clase que pone el script cuando el servicio ya está en el plan */
+.tabla-servicios tr.en-plan td {
+  background-color: var(--marino-claro);
+}
+
+.no-aplica {
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+.aviso {
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 4px solid var(--ambar);
+  background-color: var(--superficie);
+}
+
+/* ---------- Mi plan ---------- */
+#lista-plan {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+#lista-plan li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 0.35rem;
+  border-block-end: 1px solid var(--borde);
+}
+
+#lista-plan .no-suma {
+  color: var(--texto-suave);
+}
+
+.total {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* ---------- Formulario ---------- */
+#form-solicitud label {
+  display: block;
+  font-weight: 600;
+}
+
+#form-solicitud input {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.error {
+  display: block;
+  min-height: 1.25rem;
+  color: #B42318; /* 6.5:1 sobre blanco */
+  font-size: 0.9rem;
+}
+
+#form-solicitud input.invalido {
+  border-color: #B42318;
+}
+
+.resumen:not(:empty) {
+  margin-block-start: 1rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--marino);
+  background-color: var(--superficie);
+}
+
+@media (prefers-color-scheme: dark) {
+  .error {
+    color: #FF9A8F;
+  }
+
+  #form-solicitud input.invalido {
+    border-color: #FF9A8F;
+  }
+}
