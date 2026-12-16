@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 img-src 'self';
+                 style-src 'self';
+                 base-uri 'self';
+                 form-action 'self'">
+    <meta name="description" content="Catálogo de la Colección General y préstamos activos de la Biblioteca Universitaria.">
+    <meta name="author" content="Equipo 02, grupo 4GS121">
+    <title>Catálogo y préstamos | Biblioteca Universitaria</title>
+    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+    <!-- Hojas del Laboratorio 3: una por integrante, en este orden -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/tablas.css">
+    <link rel="stylesheet" href="assets/css/formularios.css">
+    <!-- Laboratorio 4 -->
+    <link rel="stylesheet" href="assets/css/lab04.css">
+    <script src="assets/js/menu.js" defer></script>
+    <script src="assets/js/catalogo.js" defer></script>
+    <script src="assets/js/prestamos.js" defer></script>
+</head>
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+  <header>
+    <img src="assets/img/logo-biblioteca.svg" alt="" width="64" height="64">
+    <hgroup>
+      <h1>Catálogo y préstamos</h1>
+      <p>Biblioteca Universitaria</p>
+    </hgroup>
+    <p>
+      Equipo 02 · Grupo 4GS121<br>
+      Luis Gerardo Barragán Vásquez · 4GS121-01<br>
+      Job Eliu Herrera Mudarra · 4GS121-06<br>
+      Brigadier Robinson Hoo Gómez · 4GS121-07<br>
+      Emely Nicole Soto Campos · 4GS121-13
+    </p>
+  </header>
+  <nav id="menu" aria-label="Principal">
+    <ul>
+      <li><a href="index.html">Préstamo a domicilio</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+    <section id="catalogo">
+      <h2>Colección General</h2>
+      <p id="estado-catalogo" class="estado" role="status"></p>
+      <div tabindex="0" role="region" aria-labelledby="cap-catalogo">
+        <table>
+          <caption id="cap-catalogo">Títulos de la Colección General y sus ejemplares</caption>
+          <colgroup span="3"></colgroup>
+          <colgroup></colgroup>
+          <colgroup span="2"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Título</th>
+              <th scope="col" rowspan="2">Autor</th>
+              <th scope="col" rowspan="2">Año</th>
+              <th scope="col" rowspan="2" id="ej-sala">En sala (e.1)</th>
+              <th scope="colgroup" colspan="2" id="ej-dom">A domicilio (e.2 en adelante)</th>
+            </tr>
+            <tr>
+              <th scope="col" id="ej-dom-total">Ejemplares</th>
+              <th scope="col" id="ej-dom-disp">Disponibles</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-catalogo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mis-prestamos">
+      <h2>Mis préstamos</h2>
+      <p id="estado-prestamos" class="estado" role="status"></p>
+      <div tabindex="0" role="region" aria-labelledby="cap-prestamos">
+        <table aria-describedby="nota-renovaciones">
+          <caption id="cap-prestamos">Préstamos activos de la cuenta</caption>
+          <thead>
+            <tr>
+              <th scope="col">Título</th>
+              <th scope="col">Ejemplar</th>
+              <th scope="col">Prestado el</th>
+              <th scope="col">Devolver el</th>
+              <th scope="col">Renovaciones</th>
+              <th scope="col">Renovar</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-prestamos"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="5">Préstamos activos</th>
+              <td id="total-prestamos">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p id="nota-renovaciones">
+        Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni multas. El segundo ya no admite más renovaciones.
+      </p>
+      <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <address>
+      <strong>Biblioteca Universitaria</strong><br>
+      Centro Regional de Veraguas, Santiago, Panamá<br>
+      <a href="mailto:prestamos@biblioteca.example">prestamos@biblioteca.example</a>
+    </address>
+    <p>Última actualización: <time datetime="2026-11-21">21 de noviembre de 2026</time>.</p>
+    <p><a href="#">Volver arriba</a></p>
+    <p>Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá, Centro Regional de Veraguas. El catálogo, los préstamos y los datos de contacto son ficticios.</p>
+  </footer>
+</body>
+</html>

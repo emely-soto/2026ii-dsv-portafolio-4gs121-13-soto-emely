@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self';
+                img-src 'self';
+                style-src 'self';
+                base-uri 'self';
+                form-action 'self'">
+    <meta name="description"
+        content="Formulario para solicitar el préstamo a domicilio de un libro de la Biblioteca Universitaria.">
+    <meta name="author" content="Equipo 02, grupo 4GS121">
+    <title>Solicitar un préstamo | Biblioteca Universitaria</title>
+    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+    <!-- Hojas del Laboratorio 3: una por integrante, en este orden -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/tablas.css">
+    <link rel="stylesheet" href="assets/css/formularios.css">
+    <!-- Laboratorio 4 -->
+    <link rel="stylesheet" href="assets/css/lab04.css">
+    <script src="assets/js/menu.js" defer></script>
+</head>
+<body>
+    <a href="#contenido">Saltar al contenido</a>
+    <header>
+        <img src="assets/img/logo-biblioteca.svg" alt="" width="64" height="64">
+        <hgroup>
+            <h1>Solicitar un préstamo</h1>
+            <p>Biblioteca Universitaria</p>
+        </hgroup>
+        <p>
+            Equipo 02 · Grupo 4GS121<br>
+            Luis Gerardo Barragán Vásquez · 4GS121-01<br>
+            Job Eliu Herrera Mudarra · 4GS121-06<br>
+            Brigadier Robinson Hoo Gómez · 4GS121-07<br>
+            Emely Nicole Soto Campos · 4GS121-13
+        </p>
+    </header>
+    <nav id="menu" aria-label="Principal">
+        <ul>
+            <li><a href="index.html">Préstamo a domicilio</a></li>
+        </ul>
+    </nav>
+    <main id="contenido">
+        <h2>Solicitud de préstamo</h2>
+        <form action="/api/prestamos" method="post">
+            <fieldset>
+                <legend>Datos del usuario</legend>
+                <p>
+                    <label for="nombre">Nombre Completo</label>
+                    <input id="nombre" name="nombre" type="text" required>
+                </p>
+                <p>
+                    <label for="codigo">Código de usuario</label>
+                    <input id="codigo" name="codigo" type="text" required pattern="[0-9]{8}"
+                        title="Ocho dígitos, sin letras ni espacios" inputmode="numeric">
+                </p>
+                <p>
+                    <label for="correo">Correo institucional</label>
+                    <input id="correo" name="correo" type="email" required pattern=".+@utp\.ac\.pa"
+                        title="Correo que termine en @utp.ac.pa" aria-describedby="ayuda-correo">
+                </p>
+                <p id="ayuda-correo">Use su correo institucional, que termina en @utp.ac.pa.</p>
+            </fieldset>
+            <fieldset>
+                <legend>El libro</legend>
+                <p>
+                    <label for="titulo">Título</label>
+                    <input id="titulo" name="titulo" type="text" list="titulos" required>
+                    <datalist id="titulos">
+                        <option value="Clean Code"></option>
+                        <option value="Eloquent JavaScript"></option>
+                        <option value="HTML and CSS: Design and Build Websites"></option>
+                        <option value="Fundamentos de bases de datos"></option>
+                        <option value="Ingeniería del software"></option>
+                    </datalist>
+                </p>
+                <fieldset>
+                    <legend>Ejemplar *</legend>
+                    <input id="ej-1" name="ejemplar" type="radio" value="e1" disabled aria-describedby="ayuda-ej1">
+                    <label for="ej-1">e.1</label>
+                    <input id="ej-2" name="ejemplar" type="radio" value="e2" required>
+                    <label for="ej-2">e.2</label>
+                    <input id="ej-3" name="ejemplar" type="radio" value="e3">
+                    <label for="ej-3">e.3</label>
+                    <p id="ayuda-ej1">El e.1 no se presta: se reserva para consulta en sala.</p>
+                </fieldset>
+                <p>
+                    <label for="retiro">Fecha de retiro</label>
+                    <input id="retiro" name="retiro" type="date" min="2026-11-22" required>
+                </p>
+            </fieldset>
+            <fieldset>
+                <legend>Condiciones</legend>
+                <p>
+                    <input id="sin-adeudos" name="sin_adeudos" type="checkbox" required>
+                    <label for="sin-adeudos">Declaro que no tengo adeudos ni multas.</label>
+                </p>
+                <p>
+                    <input id="reglamento" name="reglamento" type="checkbox" required>
+                    <label for="reglamento">Acepto las condiciones del préstamo.</label>
+                    <a href="index.html#renovaciones">Leer las condiciones de renovación</a>
+                </p>
+                <p>
+                    <label for="observaciones">Observaciones (opcional)</label><br>
+                    <textarea id="observaciones" name="observaciones" rows="4" maxlength="300"></textarea>
+                </p>
+            </fieldset>
+            <p>
+                <button type="submit">Enviar solicitud</button>
+            </p>
+        </form>
+    </main>
+    <footer>
+        <address>
+            <strong>Biblioteca Universitaria</strong><br>
+            Centro Regional de Veraguas, Santiago, Panamá<br>
+            <a href="mailto:prestamos@biblioteca.example">prestamos@biblioteca.example</a>
+        </address>
+        <p>Última actualización: <time datetime="2026-11-21">21 de noviembre de 2026</time>.</p>
+        <p><a href="#">Volver arriba</a></p>
+        <p>Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá, Centro Regional de
+            Veraguas. El catálogo, los préstamos y los datos de contacto son ficticios.</p>
+    </footer>
+</body>
+
+</html>

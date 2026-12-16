@@ -1,0 +1,9 @@
+{
+  "usuario": "Nombre Apellido",
+  "adeudos": false,
+  "multas": 0,
+  "prestamos": [
+    { "titulo": "Clean Code", "ejemplar": 2, "prestado": "2026-11-03", "devolver": "2026-11-24", "renovaciones": 1 },
+    { "titulo": "Fundamentos de bases de datos", "ejemplar": 3, "prestado": "2026-10-20", "devolver": "2026-11-27", "renovaciones": 3 }
+  ]
+}

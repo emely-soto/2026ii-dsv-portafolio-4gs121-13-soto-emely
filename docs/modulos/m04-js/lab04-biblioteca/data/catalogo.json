@@ -1,0 +1,10 @@
+{
+  "actualizado": "2026-12-06",
+  "libros": [
+    { "titulo": "Clean Code", "autor": "Robert C. Martin", "anio": 2008, "enSala": 1, "ejemplares": 3, "disponibles": 2 },
+    { "titulo": "Eloquent JavaScript", "autor": "Marijn Haverbeke", "anio": 2024, "enSala": 1, "ejemplares": 2, "disponibles": 0 },
+    { "titulo": "HTML and CSS: Design and Build Websites", "autor": "Jon Duckett", "anio": 2011, "enSala": 1, "ejemplares": 4, "disponibles": 3 },
+    { "titulo": "Fundamentos de bases de datos", "autor": "Abraham Silberschatz", "anio": 2014, "enSala": 1, "ejemplares": 2, "disponibles": 1 },
+    { "titulo": "Ingeniería del software", "autor": "Ian Sommerville", "anio": 2011, "enSala": 1, "ejemplares": 3, "disponibles": 1 }
+  ]
+}

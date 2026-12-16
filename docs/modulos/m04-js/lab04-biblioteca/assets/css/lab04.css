@@ -1,0 +1,49 @@
+/* lab04.css · Laboratorio 4: lo que aparece por JavaScript.
+   Usa las variables de base.css. */
+   /* Variables que esta hoja usa y base.css no define (decisión del equipo, no de la guía) */
+:root {
+  --sobre-primario: var(--superficie);
+  --borde: var(--borde-campo);
+}
+.estado:empty,
+.aviso:empty { display: none; }
+
+.estado {
+  padding: var(--e2);
+  border-radius: var(--radio);
+  background-color: color-mix(in srgb, var(--primario) 10%, transparent);
+}
+.estado.con-error {
+  color: var(--error);
+  background-color: color-mix(in srgb, var(--error) 10%, transparent);
+}
+.estado button,
+.renovar {
+  min-height: 2.75rem;
+  margin-inline-start: var(--e2);
+  padding: 0 var(--e2);
+  border: 1px solid var(--primario);
+  border-radius: var(--radio);
+  background-color: var(--primario);
+  color: var(--sobre-primario);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.renovar { margin-inline-start: 0; }
+.renovar:disabled {
+  border-color: var(--borde);
+  background-color: transparent;
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
+.motivo {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+.aviso {
+  padding: var(--e2);
+  border-inline-start: 4px solid var(--primario);
+  background-color: var(--superficie);
+}
