@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     Presupuesto de servicios de ConSentidos
+     Módulo IV · Práctica 1: Datos de ConSentidos en JavaScript.
+     El contenido de #salida lo escribe JavaScript (assets/js/practica01.js)
+     con la función auxiliar mostrar() de assets/js/salida.js.
+     ===================================================================== -->
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Política de seguridad de contenidos (Práctica 5, sección 2.10).
+       Solo se permite lo que el sitio usa de verdad: todo desde el propio
+       origen, salvo las fuentes de Google y el mapa de OpenStreetMap. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self';
+                 style-src 'self' https://fonts.googleapis.com;
+                 font-src 'self' https://fonts.gstatic.com;
+                 img-src 'self';
+                 media-src 'self';
+                 object-src 'self';
+                 frame-src 'self' https://www.openstreetmap.org;
+                 base-uri 'self';
+                 form-action 'self'">
+  <meta name="description"
+        content="Presupuesto de servicios y planes de vacunación de la Clínica Veterinaria ConSentidos, calculado con JavaScript.">
+  <meta name="author" content="Emely Soto">
+  <title>Presupuesto | Clínica Veterinaria ConSentidos</title>
+  <link rel="icon" href="assets/img/logo-consentidos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/consentidos.css">
+  <!-- Tema visual (Módulo III, Práctica 1): va DESPUÉS de la hoja del sitio -->
+  <link rel="stylesheet" href="assets/css/tema.css">
+  <!-- Maquetación (Módulo III, Práctica 2): va DESPUÉS del tema -->
+  <link rel="stylesheet" href="assets/css/maquetacion.css">
+  <!-- Diseño adaptable (Módulo III, Práctica 3): va DESPUÉS de la maquetación -->
+  <link rel="stylesheet" href="assets/css/adaptable.css">
+  <!-- Bloques de resultados de mostrar() (Módulo IV, Práctica 1) -->
+  <link rel="stylesheet" href="assets/css/salida.css">
+  <!-- JavaScript (Módulo IV, Práctica 1): archivos externos con defer.
+       Con defer se ejecutan en este orden cuando el HTML ya se leyó:
+       primero la función auxiliar, luego los datos y al final el programa. -->
+  <script src="assets/js/salida.js" defer></script>
+  <script src="assets/js/servicios.js" defer></script>
+  <script src="assets/js/practica01.js" defer></script>
+</head>
+
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+
+  <header id="inicio">
+    <img src="assets/img/logo-consentidos.svg" alt="" width="64" height="64">
+
+    <hgroup>
+      <h1>Presupuesto de servicios</h1>
+      <p>Clínica Veterinaria ConSentidos</p>
+    </hgroup>
+
+    <!-- Tus datos: siempre arriba, nunca en el pie -->
+    <p>
+      Emely Soto<br>
+      4GS121-13
+    </p>
+    <!-- Acceso de urgencias (Módulo III, Práctica 2): siempre visible -->
+    <a class="urgencias" href="tel:+50799800000">Urgencias 24 h</a>
+  </header>
+
+  <nav aria-label="Navegación del sitio">
+    <h2>El sitio</h2>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="componentes.html">Guía de componentes</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="cita.html">Solicitar cita</a></li>
+      <li><a href="paginas/test.html">Página de prueba</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+
+    <p>
+      Esta página no tiene los precios escritos en el HTML: un programa en
+      JavaScript los toma de una lista de datos, los selecciona, calcula el
+      costo de un plan de vacunación y valida las citas.
+    </p>
+
+    <section id="salida" aria-live="polite">
+      <h2>Resultados del programa</h2>
+      <!-- Aquí escribe mostrar(). No agregues contenido a mano. -->
+      <noscript>
+        <p>Esta página necesita JavaScript para mostrar el presupuesto.</p>
+      </noscript>
+    </section>
+
+    <p><a href="tarifas.html">Ver el tarifario completo</a></p>
+
+  </main>
+
+  <aside>
+    <h2>Cómo se calcula</h2>
+    <p>
+      Los precios salen de <code>assets/js/servicios.js</code>. Abre la consola
+      (F12) para ver la tabla completa de servicios y los errores de las citas
+      que no se pudieron registrar.
+    </p>
+  </aside>
+
+  <footer>
+    <address>
+      <strong>Clínica Veterinaria ConSentidos</strong><br>
+      Avenida Central, Santiago de Veraguas, Panamá<br>
+      <a href="tel:+50799800000">+507 998-0000</a> |
+      <a href="mailto:citas@consentidos.example">citas@consentidos.example</a>
+    </address>
+
+    <p>
+      Última actualización:
+      <time datetime="2026-11-06">6 de noviembre de 2026</time>.
+    </p>
+
+    <p><a href="#inicio">Volver arriba</a></p>
+
+    <p>
+      <small>
+        &copy; 2026 Clínica Veterinaria ConSentidos. Proyecto académico del
+        curso Desarrollo de Software V, Universidad Tecnológica de Panamá,
+        Centro Regional de Veraguas. Los datos de contacto son ficticios.
+      </small>
+    </p>
+  </footer>
+</body>
+
+</html>
