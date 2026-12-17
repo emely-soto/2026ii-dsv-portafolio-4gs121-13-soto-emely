@@ -1,0 +1,90 @@
+/* 1. Miniaturas de los servicios */
+
+#atencion .miniatura {
+    float: left;
+    width: 6rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 0.25rem var(--e2) var(--e1) 0;
+    border-radius: var(--radio);
+}
+
+#atencion h3 {
+    clear: left;
+}
+
+#atencion {
+    display: flow-root;
+}
+
+
+/* 2. Figura flotante de la vacuna antirrábica */
+
+.figura-flotante {
+    float: right;
+    width: min(40%, 14rem);
+    margin: 0 0 var(--e2) var(--e3);
+}
+
+.figura-flotante img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+#rabia {
+    display: flow-root;
+    padding: var(--e3);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background-color: var(--superficie);
+}
+
+
+/* 3. Acceso fijo de urgencias */
+
+.urgencias {
+    position: fixed;
+    right: var(--e2);
+    bottom: var(--e2);
+    z-index: 2;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    background-color: #B42318;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+.urgencias:hover {
+    background-color: #8F1D13;
+}
+
+.urgencias:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+}
+
+.urgencias::before {
+    content: "\f095" / "";
+    margin-right: 0.4em;
+    font: var(--fa-font-solid);
+}
+
+/* Evita que el botón tape la última línea del pie */
+
+body > footer {
+    padding-bottom: 5rem;
+}
+
+
+/* 4. Glosario con términos adhesivos */
+
+#glosario dt {
+    position: sticky;
+    top: 0;
+    padding: var(--e1) 0;
+    background-color: var(--fondo);
+    border-bottom: 1px solid var(--borde);
+}

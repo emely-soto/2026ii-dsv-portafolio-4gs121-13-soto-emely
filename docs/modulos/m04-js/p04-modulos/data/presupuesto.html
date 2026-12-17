@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     Presupuesto de servicios de ConSentidos
+     Módulo IV · Práctica 3: los servicios se cargan con fetch desde
+     data/servicios.json. La tabla, el plan y el resumen los construye
+     assets/js/presupuesto.js.
+     ===================================================================== -->
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Política de seguridad de contenidos (Práctica 5, sección 2.10).
+       Solo se permite lo que el sitio usa de verdad: todo desde el propio
+       origen, salvo las fuentes de Google y el mapa de OpenStreetMap. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self';
+                 style-src 'self' https://fonts.googleapis.com;
+                 font-src 'self' https://fonts.gstatic.com;
+                 img-src 'self';
+                 media-src 'self';
+                 object-src 'self';
+                 frame-src 'self' https://www.openstreetmap.org;
+                 base-uri 'self';
+                 form-action 'self'">
+  <meta name="description"
+        content="Arma el presupuesto de los servicios de tu mascota en la Clínica Veterinaria ConSentidos y solicita tu cita.">
+  <meta name="author" content="Nombre Apellido">
+  <title>Presupuesto | Clínica Veterinaria ConSentidos</title>
+  <link rel="icon" href="assets/img/logo-consentidos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/consentidos.css">
+  <!-- Tema visual (Módulo III, Práctica 1): va DESPUÉS de la hoja del sitio -->
+  <link rel="stylesheet" href="assets/css/tema.css">
+  <!-- Maquetación (Módulo III, Práctica 2): va DESPUÉS del tema -->
+  <link rel="stylesheet" href="assets/css/maquetacion.css">
+  <!-- Diseño adaptable (Módulo III, Práctica 3): va DESPUÉS de la maquetación -->
+  <link rel="stylesheet" href="assets/css/adaptable.css">
+  <!-- Tabla, plan y formulario del presupuesto (Módulo IV, Práctica 2) -->
+  <link rel="stylesheet" href="assets/css/presupuesto.css">
+  <!-- JavaScript (Módulo IV, Práctica 3): los datos ya no están en un .js;
+       presupuesto.js los pide con fetch a data/servicios.json.
+       Con default-src 'self' (CSP), fetch puede leer archivos del propio sitio. -->
+  <script src="assets/js/presupuesto.js" defer></script>
+</head>
+
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+
+  <header id="inicio">
+    <img src="assets/img/logo-consentidos.svg" alt="" width="64" height="64">
+
+    <hgroup>
+      <h1>Presupuesto de servicios</h1>
+      <p>Clínica Veterinaria ConSentidos</p>
+    </hgroup>
+
+    <!-- Tus datos: siempre arriba, nunca en el pie -->
+    <p>
+      Nombre Apellido<br>
+      4GS121-01
+    </p>
+    <!-- Acceso de urgencias (Módulo III, Práctica 2): siempre visible -->
+    <a class="urgencias" href="tel:+50799800000">Urgencias 24 h</a>
+  </header>
+
+  <nav aria-label="Navegación del sitio">
+    <h2>El sitio</h2>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="componentes.html">Guía de componentes</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="cita.html">Solicitar cita</a></li>
+      <li><a href="paginas/test.html">Página de prueba</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+
+    <p>
+      Elige los servicios que necesita tu mascota, arma tu plan y envíanos
+      la solicitud: te confirmaremos la cita por correo.
+    </p>
+
+    <section id="catalogo" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Servicios y precios</h2>
+
+      <!-- Estado de la carga: «Cargando…» o el error; aria-live lo anuncia -->
+      <div id="estado-carga" class="estado-carga" role="status" aria-live="polite">
+        <p id="mensaje-carga">Cargando servicios…</p>
+        <button id="btn-reintentar" type="button" hidden>Reintentar</button>
+      </div>
+
+      <!-- Filtros: no se envían; cada cambio repinta la tabla -->
+      <div class="filtros">
+        <p>
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria">
+            <option value="todas">Todas</option>
+            <!-- Las demás opciones las agrega el script a partir de los datos -->
+          </select>
+        </p>
+        <p>
+          <label for="filtro-especie">Especie</label>
+          <select id="filtro-especie">
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+          </select>
+        </p>
+        <p>
+          <label for="buscar">Buscar por nombre</label>
+          <input id="buscar" type="search" placeholder="Ej.: vacuna">
+        </p>
+      </div>
+
+      <!-- Contenedor desplazable en pantallas pequeñas (patrón de tarifas.html) -->
+      <div tabindex="0" role="region" aria-labelledby="cap-servicios">
+        <table class="tabla-servicios">
+          <caption id="cap-servicios">Servicios que coinciden con los filtros</caption>
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Servicio</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Perro</th>
+              <th scope="col">Gato</th>
+              <th scope="col"><span class="visualmente-oculto">Acción</span></th>
+            </tr>
+          </thead>
+          <!-- Vacío a propósito: las filas las construye el script -->
+          <tbody id="tabla-servicios"></tbody>
+        </table>
+      </div>
+      <p id="sin-resultados" class="aviso" hidden>No hay servicios que coincidan con los filtros.</p>
+    </section>
+
+    <section id="mi-plan" aria-labelledby="titulo-plan">
+      <h2 id="titulo-plan">Mi plan</h2>
+      <p id="plan-vacio">Todavía no has agregado servicios.</p>
+      <ul id="lista-plan"></ul>
+      <p class="total">Total estimado: <output id="total-plan">B/. 0.00</output></p>
+    </section>
+
+    <section id="solicitud" aria-labelledby="titulo-solicitud">
+      <h2 id="titulo-solicitud">Solicitar el presupuesto</h2>
+      <!-- novalidate: los mensajes los muestra el script, con el estilo del sitio -->
+      <form id="form-solicitud" novalidate>
+        <p>
+          <label for="dueno">Nombre del dueño</label>
+          <input id="dueno" name="dueno" required minlength="3" autocomplete="name">
+          <span class="error" id="error-dueno" aria-live="polite"></span>
+        </p>
+        <p>
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" required autocomplete="email">
+          <span class="error" id="error-correo" aria-live="polite"></span>
+        </p>
+        <p>
+          <label for="mascota">Nombre de la mascota</label>
+          <input id="mascota" name="mascota" required>
+          <span class="error" id="error-mascota" aria-live="polite"></span>
+        </p>
+        <p>
+          <label for="fecha">Fecha preferida</label>
+          <input id="fecha" name="fecha" type="date" required>
+          <span class="error" id="error-fecha" aria-live="polite"></span>
+        </p>
+        <button type="submit">Enviar solicitud</button>
+      </form>
+      <!-- Aquí aparece el resultado del envío; aria-live lo anuncia a los lectores de pantalla -->
+      <div id="resumen" class="resumen" role="status" aria-live="polite"></div>
+    </section>
+
+    <p><a href="tarifas.html">Ver el tarifario completo</a></p>
+
+  </main>
+
+  <aside>
+    <h2>Cómo funciona</h2>
+    <p>
+      La tabla y el plan no están escritos en el HTML: los construye
+      <code>assets/js/presupuesto.js</code> a partir de los datos de
+      <code>data/servicios.json</code>. Abre la consola (F12) para ver los
+      datos de cada solicitud enviada.
+    </p>
+  </aside>
+
+  <footer>
+    <address>
+      <strong>Clínica Veterinaria ConSentidos</strong><br>
+      Avenida Central, Santiago de Veraguas, Panamá<br>
+      <a href="tel:+50799800000">+507 998-0000</a> |
+      <a href="mailto:citas@consentidos.example">citas@consentidos.example</a>
+    </address>
+
+    <p>
+      Última actualización:
+      <time datetime="2026-12-07">7 de diciembre de 2026</time>.
+    </p>
+
+    <p><a href="#inicio">Volver arriba</a></p>
+
+    <p>
+      <small>
+        &copy; 2026 Clínica Veterinaria ConSentidos. Proyecto académico del
+        curso Desarrollo de Software V, Universidad Tecnológica de Panamá,
+        Centro Regional de Veraguas. Los datos de contacto son ficticios.
+      </small>
+    </p>
+  </footer>
+</body>
+
+</html>

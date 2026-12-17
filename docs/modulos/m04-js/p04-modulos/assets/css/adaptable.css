@@ -1,0 +1,90 @@
+/* Módulo III - Práctica 3
+   ConSentidos adaptable
+   Emely Soto - 4GS121-13 */
+
+/* 1. Menú con Flexbox y gap */
+
+body > nav > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e1);
+}
+
+body > nav > ul > li + li {
+    margin-top: 0;
+}
+
+@media (width >= 60rem) {
+    body > nav > ul {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+}
+
+/* 2. Tarjetas de servicios con Grid */
+
+.servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: var(--e3);
+}
+
+.servicio {
+    padding: var(--e3);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background-color: var(--superficie);
+}
+
+.servicio > h3 {
+    margin-top: 0;
+}
+
+.servicio > p {
+    margin-bottom: 0;
+}
+
+/* Miniaturas dentro de las tarjetas */
+
+#atencion .miniatura {
+    float: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 0 0 var(--e2);
+}
+
+/* 3. Títulos con tipografía fluida */
+
+section > h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+}
+
+/* 4. Figura flotante con Mobile First */
+
+.figura-flotante {
+    float: none;
+    width: min(100%, 14rem);
+    margin: 0 auto var(--e2);
+}
+
+@media (width >= 48em) {
+    .figura-flotante {
+        float: right;
+        width: min(40%, 14rem);
+        margin: 0 0 var(--e2) var(--e3);
+    }
+}
+
+/* 5. Objetivos táctiles de 24 x 24 px */
+
+body > footer p > a {
+    display: inline-block;
+    min-height: 24px;
+    padding-block: 0.125rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.5rem;
+    height: 1.5rem;
+}

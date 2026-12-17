@@ -1,0 +1,29 @@
+/* =====================================================================
+   salida.css — Bloques de resultados que escribe mostrar()
+   Práctica 1 · Módulo IV. Va DESPUÉS de adaptable.css.
+   Usa las variables del tema (tema.css), así funciona en claro y oscuro.
+   ===================================================================== */
+#salida > .resultado {
+  border-inline-start: 4px solid var(--marino);
+  padding-inline-start: 0.75rem;
+}
+
+#salida > .resultado > ul {
+  margin-block: 0.25rem 0;
+}
+
+/* Bloque de error: rojo con contraste suficiente sobre la superficie */
+#salida > .resultado-error {
+  --rojo-error: #B42318; /* 6.5:1 sobre blanco */
+  border-inline-start-color: var(--rojo-error);
+}
+
+#salida > .resultado-error > h3 {
+  color: var(--rojo-error);
+}
+
+@media (prefers-color-scheme: dark) {
+  #salida > .resultado-error {
+    --rojo-error: #FF9A8F;
+  }
+}
